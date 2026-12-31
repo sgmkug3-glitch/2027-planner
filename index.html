@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Analog Digital Diary</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='8' width='44' height='48' rx='7' fill='%23ffffff' stroke='%237ec8e3' stroke-width='4'/%3E%3Cline x1='20' y1='8' x2='20' y2='56' stroke='%237ec8e3' stroke-width='2.5'/%3E%3Cpath d='M28 24h18M28 34h18M28 44h12' stroke='%233d9ec4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/themes.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/monthly.css" />
+  <link rel="stylesheet" href="./styles/habit.css" />
+  <link rel="stylesheet" href="./styles/goals.css" />
+  <link rel="stylesheet" href="./styles/daily.css" />
+</head>
+<body>
+  <div class="diary-app">
+    <!-- Top Toolbar -->
+    <header class="top-toolbar" aria-label="다이어리 상단 툴바">
+      <div class="brand-area">
+        <span class="brand-year">2027</span>
+        <input
+          type="text"
+          id="brand-title-input"
+          class="brand-title-input"
+          value="나만의 아날로그 다이어리"
+          aria-label="내 다이어리 제목"
+          title="클릭해서 내 다이어리 제목을 꾸며보세요"
+        />
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="theme-switcher" role="group" aria-label="캐릭터 테마 선택">
+          <span class="theme-label">테마</span>
+          <button type="button" class="theme-btn is-active" data-theme-target="default">
+            <span class="theme-swatch swatch-default" aria-hidden="true"></span>
+            기본 하늘
+          </button>
+          <button type="button" class="theme-btn" data-theme-target="tweety">
+            <span class="theme-swatch swatch-tweety" aria-hidden="true"></span>
+            트위티
+          </button>
+          <button type="button" class="theme-btn" data-theme-target="miffy">
+            <span class="theme-swatch swatch-miffy" aria-hidden="true"></span>
+            미피
+          </button>
+          <button type="button" class="theme-btn" data-theme-target="shinchan">
+            <span class="theme-swatch swatch-shinchan" aria-hidden="true"></span>
+            짱구
+          </button>
+        </div>
+
+        <div class="autosave-group">
+          <div class="autosave-pill is-saved" id="autosave-pill" aria-live="polite">
+            <span class="autosave-dot" aria-hidden="true"></span>
+            <span id="autosave-text">이 기기에 자동 저장됨</span>
+          </div>
+          <button type="button" class="reset-btn" id="reset-diary-btn" title="다이어리 전체 초기화">초기화</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Diary Frame & Index Tabs -->
+    <main class="diary-shell">
+      <nav class="index-tabs" role="tablist" aria-label="다이어리 인덱스 탭">
+        <button
+          type="button"
+          class="index-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-monthly"
+          data-tab-target="monthly"
+        >
+          <span class="tab-code">01</span>
+          <span>Monthly</span>
+        </button>
+        <button
+          type="button"
+          class="index-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-goals"
+          data-tab-target="goals"
+        >
+          <span class="tab-code">02</span>
+          <span>Goals &amp; Plan</span>
+        </button>
+        <button
+          type="button"
+          class="index-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-habit"
+          data-tab-target="habit"
+        >
+          <span class="tab-code">03</span>
+          <span>Habit Tracker</span>
+        </button>
+        <button
+          type="button"
+          class="index-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-daily"
+          data-tab-target="daily"
+        >
+          <span class="tab-code">04</span>
+          <span>Daily Planner</span>
+        </button>
+      </nav>
+
+      <section class="diary-paper" aria-live="polite">
+        <div class="paper-header">
+          <div class="paper-title-group">
+            <h1 class="paper-title" id="paper-page-title">MONTHLY CALENDAR</h1>
+            <span class="paper-subtitle" id="paper-page-subtitle">2027년 월간 일정</span>
+          </div>
+          <span class="theme-badge" id="active-theme-badge">테마: 기본 하늘 · 체크/하트/별</span>
+        </div>
+
+        <!-- Tab 1: Monthly -->
+        <div class="tab-panel is-active" id="panel-monthly" role="tabpanel">
+          <div class="monthly-toolbar">
+            <div class="monthly-heading">
+              <span class="monthly-num" id="monthly-num">01</span>
+              <span class="monthly-name" id="monthly-name">JANUARY</span>
+            </div>
+            <span class="monthly-save-hint" id="monthly-save-hint">날짜 칸을 클릭해 일정을 입력하세요</span>
+          </div>
+
+          <div class="month-tabs" id="month-tabs" role="group" aria-label="2027년 월 선택"></div>
+          <div class="calendar-grid" id="calendar-grid" aria-label="2027년 월간 달력"></div>
+        </div>
+
+        <!-- Tab 2: Goals & Detailed Plan -->
+        <div class="tab-panel" id="panel-goals" role="tabpanel">
+          <div class="goals-layout">
+            <section class="goal-card" aria-label="핵심 목표">
+              <div class="section-kicker">
+                <span class="section-kicker-title">GOAL</span>
+                <span class="section-kicker-sub">2027 핵심 목표</span>
+              </div>
+              <label class="goal-field-label" for="goal-main-input">MAIN GOAL</label>
+              <input
+                type="text"
+                id="goal-main-input"
+                class="goal-main-input"
+                placeholder="이루고 싶은 큰 목표를 적어보세요"
+              />
+              <label class="goal-field-label" for="goal-memo-input">WHY &amp; MOTTO</label>
+              <textarea
+                id="goal-memo-input"
+                class="goal-memo-input"
+                placeholder="목표를 이루고 싶은 이유와 다짐을 자유롭게 적어보세요"
+              ></textarea>
+            </section>
+
+            <section class="plan-card" aria-label="세부 실행 계획">
+              <div class="section-kicker">
+                <span class="section-kicker-title">DETAILED PLAN</span>
+                <span class="section-kicker-sub">점선 체크박스를 눌러 완료 표시</span>
+              </div>
+              <div class="plan-list" id="plan-list"></div>
+              <button type="button" class="add-row-btn" id="add-plan-btn">+ 세부 계획 추가</button>
+            </section>
+          </div>
+        </div>
+
+        <!-- Tab 3: Habit Tracker -->
+        <div class="tab-panel" id="panel-habit" role="tabpanel">
+          <div class="habit-top-bar">
+            <div class="habit-meta-left">
+              <select class="habit-month-select" id="habit-month-select" aria-label="습관 트래커 월 선택"></select>
+              <input
+                type="text"
+                class="habit-title-input"
+                id="habit-title-input"
+                placeholder="이번 달 기록할 습관 (예: 매일 30분 독서)"
+                aria-label="습관 제목"
+              />
+            </div>
+            <span class="habit-progress-pill" id="habit-progress-pill">0 / 31 Days</span>
+          </div>
+
+          <section class="stamp-box" aria-label="나만의 도장함">
+            <div class="stamp-box-header">
+              <span class="stamp-box-title">나만의 도장함 (도장을 선택한 뒤 날짜 칸을 클릭해 보세요)</span>
+              <label class="stamp-upload-btn" for="stamp-upload-input">
+                + 내 도장 이미지 추가
+                <input
+                  type="file"
+                  id="stamp-upload-input"
+                  accept="image/png,image/webp,image/svg+xml,image/jpeg"
+                  hidden
+                />
+              </label>
+            </div>
+            <div class="stamp-list" id="stamp-list"></div>
+          </section>
+
+          <div class="habit-grid" id="habit-grid" aria-label="31일 습관 기록 그리드"></div>
+        </div>
+
+        <!-- Tab 4: Daily Study Planner -->
+        <div class="tab-panel" id="panel-daily" role="tabpanel">
+          <div class="daily-meta-grid">
+            <div class="daily-meta-box">
+              <span class="daily-meta-label">YEAR / MONTH / DAY</span>
+              <div class="daily-date-controls">
+                <button type="button" class="daily-nav-btn" id="daily-prev-btn" aria-label="이전 날짜">&lt;</button>
+                <input
+                  type="date"
+                  id="daily-date-input"
+                  class="daily-date-input"
+                  min="2027-01-01"
+                  max="2027-12-31"
+                  aria-label="날짜 선택"
+                />
+                <button type="button" class="daily-nav-btn" id="daily-next-btn" aria-label="다음 날짜">&gt;</button>
+              </div>
+            </div>
+
+            <div class="daily-meta-box">
+              <span class="daily-meta-label">D-DAY</span>
+              <div class="daily-unit-row">
+                <span class="daily-unit-prefix">D -</span>
+                <input
+                  type="number"
+                  id="daily-dday-input"
+                  class="daily-num-input"
+                  min="0"
+                  max="9999"
+                  placeholder="0"
+                  aria-label="디데이 숫자 입력"
+                />
+              </div>
+            </div>
+
+            <div class="daily-meta-box">
+              <span class="daily-meta-label">TOTAL TIME</span>
+              <div class="daily-unit-row">
+                <input
+                  type="number"
+                  id="daily-total-hours-input"
+                  class="daily-num-input is-time"
+                  min="0"
+                  max="24"
+                  placeholder="0"
+                  aria-label="총 공부 시간 입력"
+                />
+                <span class="daily-unit-suffix">H</span>
+                <input
+                  type="number"
+                  id="daily-total-minutes-input"
+                  class="daily-num-input is-time"
+                  min="0"
+                  max="59"
+                  placeholder="00"
+                  aria-label="총 공부 분 입력"
+                />
+                <span class="daily-unit-suffix">M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="daily-comment-box">
+            <span class="daily-meta-label">COMMENT / TODAY'S DIARY</span>
+            <textarea
+              id="daily-comment-input"
+              class="daily-comment-input"
+              placeholder="오늘의 한마디 또는 짧은 일기를 남겨보세요"
+            ></textarea>
+          </div>
+
+          <div class="daily-body-grid">
+            <section class="daily-tasks-card" aria-label="오늘의 할 일">
+              <div class="section-kicker">
+                <span class="section-kicker-title">TASKS</span>
+                <span class="section-kicker-sub">줄노트 체크리스트</span>
+              </div>
+              <div class="daily-task-list" id="daily-task-list"></div>
+              <button type="button" class="add-row-btn" id="add-daily-task-btn">+ 할 일 추가</button>
+            </section>
+
+            <section class="daily-timetable-card" aria-label="10분 단위 타임테이블">
+              <div class="section-kicker">
+                <span class="section-kicker-title">TIMETABLE (05:00 ~ 05:00)</span>
+                <button type="button" class="timetable-clear-btn" id="timetable-clear-btn">초기화</button>
+              </div>
+              <div class="highlighter-palette" id="highlighter-palette" role="group" aria-label="형광펜 색상 선택"></div>
+              <div class="timetable-scale" aria-hidden="true">
+                <span>HR</span>
+                <span>10</span>
+                <span>20</span>
+                <span>30</span>
+                <span>40</span>
+                <span>50</span>
+                <span>60</span>
+              </div>
+              <div class="timetable-grid" id="timetable-grid"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./scripts/monthly.js"></script>
+  <script defer src="./scripts/habit.js"></script>
+  <script defer src="./scripts/goals.js"></script>
+  <script defer src="./scripts/daily.js"></script>
+  <script defer src="./scripts/local-backup.js"></script>
+  <script defer src="./scripts/app.js"></script>
+</body>
+</html>

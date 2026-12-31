@@ -1,0 +1,445 @@
+/* ==========================================================================
+   2027 Analog Digital Diary — Main Layout, Paper Frame & Index Tabs
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Gowun Dodum", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--desk-bg);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+/* Desk Workspace */
+.diary-app {
+  min-height: 100vh;
+  padding: 24px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Top Toolbar (Theme Switcher & Meta) */
+.top-toolbar {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--paper-border);
+  border-radius: 14px;
+  transition: border-color 0.28s ease;
+}
+
+.brand-area {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-year {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+}
+
+.brand-title-input {
+  border: none;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+  padding: 2px 4px;
+  min-width: 170px;
+  outline: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.brand-title-input:hover,
+.brand-title-input:focus {
+  border-bottom-color: var(--line-primary);
+  color: var(--ink-primary);
+}
+
+/* Theme Selector */
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.autosave-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.autosave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-bg);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.reset-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.reset-btn:hover {
+  border-color: #f0b6bc;
+  background: #fff2f3;
+  color: #d62839;
+}
+
+.autosave-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38a169;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.autosave-pill.is-saving .autosave-dot {
+  background: #eab308;
+}
+
+.theme-label {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-bg);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-primary);
+}
+
+.theme-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.swatch-default {
+  background: linear-gradient(135deg, #ffffff 45%, #7ec8e3 45%);
+}
+
+.swatch-tweety {
+  background: linear-gradient(135deg, #f5ca3b 50%, #7cc6eb 50%);
+}
+
+.swatch-miffy {
+  background: linear-gradient(135deg, #1e3a8a 50%, #e86a24 50%);
+}
+
+.swatch-shinchan {
+  background: linear-gradient(135deg, #e63946 50%, #f6c90e 50%);
+}
+
+/* Diary Shell + Index Tabs */
+.diary-shell {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Physical-feeling Index Tabs on top edge of paper */
+.index-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-left: 28px;
+  padding-right: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.index-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px 9px;
+  background: var(--tab-bg);
+  color: var(--tab-text);
+  border: 1px solid var(--tab-border);
+  border-bottom: none;
+  border-radius: 11px 11px 0 0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transform: translateY(2px);
+  transition: transform 0.18s ease, background-color 0.22s ease, color 0.22s ease, padding 0.18s ease;
+}
+
+.index-tab:hover {
+  transform: translateY(0);
+}
+
+.index-tab.is-active {
+  background: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  font-weight: 600;
+  padding-bottom: 11px;
+  transform: translateY(1px);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.tab-code {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+/* Main Analog Paper Sheet */
+.diary-paper {
+  position: relative;
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--paper-border);
+  border-radius: 14px;
+  box-shadow: var(--paper-shadow);
+  min-height: 700px;
+  padding: 28px 34px 36px 46px;
+  overflow: hidden;
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Subtle left margin binder line for authentic notebook feel */
+.diary-paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  width: 1px;
+  background: var(--line-subtle);
+  pointer-events: none;
+}
+
+/* Page Header inside Paper */
+.paper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line-primary);
+}
+
+.paper-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.paper-title {
+  margin: 0;
+  font-family: "Quicksand", "Gowun Dodum", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.paper-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.theme-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line-subtle);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+  animation: pageTurn 0.22s ease;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+@keyframes pageTurn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stage 1 Preview Card inside each tab */
+.stage-placeholder {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px dashed var(--line-primary);
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-top: 8px;
+}
+
+.stage-placeholder h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--accent-strong);
+}
+
+.stage-placeholder p {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.stage-checklist {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  display: grid;
+  gap: 6px;
+}
+
+/* Responsive: Tablet & Compact Laptops */
+@media (max-width: 900px) {
+  .diary-app {
+    padding: 16px 12px 32px;
+  }
+
+  .diary-paper {
+    padding: 22px 20px 28px 34px;
+    min-height: 620px;
+  }
+
+  .diary-paper::before {
+    left: 18px;
+  }
+
+  .index-tabs {
+    padding-left: 14px;
+    padding-right: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .index-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .index-tab {
+    padding: 9px 14px 8px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .storage-tools {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .diary-paper {
+    padding: 18px 14px 24px 24px;
+    border-radius: 10px;
+  }
+
+  .diary-paper::before {
+    left: 12px;
+  }
+
+  .paper-title {
+    font-size: 1.12rem;
+  }
+}

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   2027 Analog Digital Diary — Character Theme Variables
+   ========================================================================== */
+
+:root,
+[data-theme="default"] {
+  --theme-name: "기본 하늘";
+  /* Paper & Desk */
+  --desk-bg: #eef5f9;
+  --paper-bg: #ffffff;
+  --paper-surface: #f7fbfe;
+  --paper-shadow: 0 14px 36px rgba(78, 138, 168, 0.12), 0 2px 8px rgba(78, 138, 168, 0.06);
+  --paper-border: #d5ebf4;
+
+  /* 1px Grid & Ruled Lines */
+  --line-primary: #7ec8e3;
+  --line-subtle: rgba(126, 200, 227, 0.24);
+  --grid-dot: rgba(126, 200, 227, 0.22);
+
+  /* Accent & Ink */
+  --accent-primary: #7ec8e3;
+  --accent-strong: #3d9ec4;
+  --accent-soft: #e6f6fc;
+  --accent-secondary: #a8ddf0;
+  --highlight-bg: rgba(126, 200, 227, 0.32);
+
+  /* Typography */
+  --ink-primary: #243842;
+  --ink-secondary: #5a7482;
+  --ink-muted: #8ea6b2;
+
+  /* Index Tabs */
+  --tab-bg: #edf7fb;
+  --tab-text: #4c6c7c;
+  --tab-active-bg: #ffffff;
+  --tab-active-text: #2a87ad;
+  --tab-border: #bfe3f2;
+}
+
+[data-theme="tweety"] {
+  --theme-name: "트위티";
+  /* Paper & Desk */
+  --desk-bg: #f6f3e4;
+  --paper-bg: #fffef7;
+  --paper-surface: #fff9df;
+  --paper-shadow: 0 14px 36px rgba(186, 152, 46, 0.12), 0 2px 8px rgba(124, 198, 235, 0.08);
+  --paper-border: #f2e2a7;
+
+  /* 1px Grid & Ruled Lines */
+  --line-primary: #8cc9e8;
+  --line-subtle: rgba(242, 203, 70, 0.28);
+  --grid-dot: rgba(140, 201, 232, 0.24);
+
+  /* Accent & Ink */
+  --accent-primary: #f5ca3b;
+  --accent-strong: #d49b12;
+  --accent-soft: #fff5cc;
+  --accent-secondary: #7cc6eb;
+  --highlight-bg: rgba(245, 202, 59, 0.34);
+
+  /* Typography */
+  --ink-primary: #3a3426;
+  --ink-secondary: #6e6650;
+  --ink-muted: #a1977d;
+
+  /* Index Tabs */
+  --tab-bg: #fdf5d2;
+  --tab-text: #7a6830;
+  --tab-active-bg: #fffef7;
+  --tab-active-text: #2b83b0;
+  --tab-border: #eed782;
+}
+
+[data-theme="miffy"] {
+  --theme-name: "미피";
+  /* Paper & Desk */
+  --desk-bg: #f3ede2;
+  --paper-bg: #fcf9f2;
+  --paper-surface: #f7f1e5;
+  --paper-shadow: 0 14px 36px rgba(90, 68, 42, 0.11), 0 2px 8px rgba(30, 58, 138, 0.06);
+  --paper-border: #e5dac7;
+
+  /* 1px Grid & Ruled Lines */
+  --line-primary: #35569c;
+  --line-subtle: rgba(53, 86, 156, 0.18);
+  --grid-dot: rgba(232, 106, 36, 0.16);
+
+  /* Accent & Ink */
+  --accent-primary: #e86a24;
+  --accent-strong: #1e3a8a;
+  --accent-soft: #faece2;
+  --accent-secondary: #f2b705;
+  --highlight-bg: rgba(242, 183, 5, 0.28);
+
+  /* Typography */
+  --ink-primary: #272932;
+  --ink-secondary: #5c5b57;
+  --ink-muted: #989286;
+
+  /* Index Tabs */
+  --tab-bg: #f3ebdc;
+  --tab-text: #4c4a45;
+  --tab-active-bg: #fcf9f2;
+  --tab-active-text: #1e3a8a;
+  --tab-border: #dcd0ba;
+}
+
+[data-theme="shinchan"] {
+  --theme-name: "짱구";
+  /* Paper & Desk */
+  --desk-bg: #f7f1ec;
+  --paper-bg: #fffcf7;
+  --paper-surface: #fff5f3;
+  --paper-shadow: 0 14px 36px rgba(214, 69, 80, 0.11), 0 2px 8px rgba(246, 201, 14, 0.08);
+  --paper-border: #f3d5d7;
+
+  /* 1px Grid & Ruled Lines */
+  --line-primary: #e65c65;
+  --line-subtle: rgba(230, 92, 101, 0.2);
+  --grid-dot: rgba(244, 196, 48, 0.24);
+
+  /* Accent & Ink */
+  --accent-primary: #e63946;
+  --accent-strong: #c92634;
+  --accent-soft: #fde8ea;
+  --accent-secondary: #f6c90e;
+  --highlight-bg: rgba(246, 201, 14, 0.34);
+
+  /* Typography */
+  --ink-primary: #2f2626;
+  --ink-secondary: #6b5858;
+  --ink-muted: #a38e8e;
+
+  /* Index Tabs */
+  --tab-bg: #fcebec;
+  --tab-text: #7d4045;
+  --tab-active-bg: #fffcf7;
+  --tab-active-text: #d62839;
+  --tab-border: #f0c2c6;
+}
