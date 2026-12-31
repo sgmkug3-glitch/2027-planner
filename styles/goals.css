@@ -216,3 +216,23 @@
     min-height: 160px;
   }
 }
+
+@media (max-width: 600px) {
+  .goals-layout {
+    gap: 14px;
+  }
+
+  .goal-card,
+  .plan-card {
+    padding: 14px 12px;
+  }
+
+  .goal-main-input {
+    font-size: 0.92rem;
+    padding: 8px 10px;
+  }
+
+  .plan-text-input {
+    font-size: 0.85rem;
+  }
+}

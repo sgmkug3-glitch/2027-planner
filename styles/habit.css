@@ -319,3 +319,61 @@
     height: 42px;
   }
 }
+
+@media (max-width: 600px) {
+  .habit-meta-left {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .habit-month-select {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+  }
+
+  .habit-title-input {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+    font-size: 0.84rem;
+  }
+
+  .stamp-box {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .stamp-box-title {
+    font-size: 0.76rem;
+  }
+
+  .stamp-list {
+    gap: 7px;
+  }
+
+  .stamp-item {
+    width: 58px;
+    height: 58px;
+    padding: 4px;
+  }
+
+  .stamp-item-preview {
+    width: 28px;
+    height: 28px;
+  }
+
+  .habit-day-cell,
+  .habit-summary-cell {
+    min-height: 70px;
+    padding: 4px;
+  }
+
+  .habit-day-num {
+    font-size: 0.68rem;
+  }
+
+  .habit-stamped-mark {
+    width: 34px;
+    height: 34px;
+  }
+}

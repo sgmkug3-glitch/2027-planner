@@ -208,3 +208,61 @@
     font-size: 0.73rem;
   }
 }
+
+@media (max-width: 600px) {
+  .monthly-toolbar {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .monthly-num {
+    font-size: 1.25rem;
+  }
+
+  .monthly-name {
+    font-size: 0.82rem;
+  }
+
+  .monthly-save-hint {
+    font-size: 0.7rem;
+  }
+
+  .month-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .month-tab {
+    padding: 6px 2px;
+    font-size: 0.72rem;
+  }
+
+  .cal-weekday {
+    padding: 5px 1px;
+    font-size: 0.64rem;
+    letter-spacing: 0.02em;
+  }
+
+  .cal-cell {
+    min-height: 64px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .cal-date {
+    font-size: 0.68rem;
+  }
+
+  .cal-cell.is-today .cal-date {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+  }
+
+  .cal-memo-input {
+    min-height: 38px;
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+}

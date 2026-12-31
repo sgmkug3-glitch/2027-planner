@@ -385,3 +385,51 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .daily-meta-grid {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .daily-meta-box {
+    padding: 8px 12px;
+  }
+
+  .daily-comment-box {
+    padding: 8px 12px 10px;
+    margin-bottom: 12px;
+  }
+
+  .daily-body-grid {
+    gap: 14px;
+  }
+
+  .daily-tasks-card,
+  .daily-timetable-card {
+    padding: 12px 10px;
+  }
+
+  .timetable-scale,
+  .tt-row {
+    grid-template-columns: 32px repeat(6, minmax(0, 1fr));
+  }
+
+  .tt-hour-label {
+    font-size: 0.68rem;
+    height: 24px;
+  }
+
+  .tt-slot {
+    height: 24px;
+  }
+
+  .highlighter-palette {
+    gap: 6px;
+  }
+
+  .hl-color-btn {
+    width: 24px;
+    height: 24px;
+  }
+}

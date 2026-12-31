@@ -13,6 +13,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -430,16 +431,103 @@ body {
 }
 
 @media (max-width: 600px) {
+  .diary-app {
+    padding: 10px 8px 24px;
+    gap: 10px;
+  }
+
+  .top-toolbar {
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .brand-area {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .brand-title-input {
+    min-width: 0;
+    flex: 1;
+    font-size: 0.88rem;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .theme-switcher {
+    gap: 5px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .theme-btn {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+
+  .autosave-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .autosave-pill {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+  }
+
+  .index-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0 4px;
+  }
+
+  .index-tab {
+    justify-content: center;
+    padding: 8px 4px 7px;
+    font-size: 0.72rem;
+    gap: 3px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .tab-code {
+    display: none;
+  }
+
   .diary-paper {
-    padding: 18px 14px 24px 24px;
+    padding: 16px 12px 22px 16px;
     border-radius: 10px;
+    min-height: auto;
   }
 
   .diary-paper::before {
-    left: 12px;
+    left: 7px;
+  }
+
+  .paper-header {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    gap: 6px;
   }
 
   .paper-title {
-    font-size: 1.12rem;
+    font-size: 1.02rem;
+  }
+
+  .paper-subtitle {
+    font-size: 0.76rem;
+  }
+
+  .theme-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
   }
 }
