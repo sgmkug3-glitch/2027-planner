@@ -27,12 +27,15 @@ body {
 
 /* Desk Workspace */
 .diary-app {
+  width: 100%;
+  max-width: 100vw;
   min-height: 100vh;
   padding: 24px 20px 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
+  overflow-x: hidden;
 }
 
 /* Top Toolbar (Theme Switcher & Meta) */
@@ -213,6 +216,7 @@ body {
 .diary-shell {
   width: 100%;
   max-width: 1080px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -270,6 +274,8 @@ body {
 /* Main Analog Paper Sheet */
 .diary-paper {
   position: relative;
+  width: 100%;
+  min-width: 0;
   background-color: var(--paper-bg);
   background-image:
     linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
@@ -492,10 +498,13 @@ body {
 
   .index-tab {
     justify-content: center;
-    padding: 8px 4px 7px;
-    font-size: 0.72rem;
-    gap: 3px;
+    padding: 7px 2px 6px;
+    font-size: 0.68rem;
+    gap: 2px;
     border-radius: 8px 8px 0 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .tab-code {

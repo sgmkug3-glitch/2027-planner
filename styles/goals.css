@@ -7,10 +7,14 @@
   grid-template-columns: minmax(250px, 0.85fr) 1.35fr;
   gap: 24px;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 .goal-card,
 .plan-card {
+  width: 100%;
+  min-width: 0;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line-primary);
   border-radius: 12px;
@@ -21,6 +25,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line-primary);
